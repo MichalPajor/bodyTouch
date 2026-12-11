@@ -49,7 +49,7 @@ public sealed record GameConfig(
     bool SpeedBonus,
     int RoundsPerPlayer)
 {
-    public const int MinTouchSeconds = 5;     // 5..30 s: owner's decision after stage 8 (was 1..10)
+    public const int MinTouchSeconds = 3;     // 3..30 s: owner's decision after the store screenshots (was 5..30, before stage 8 1..10)
     public const int MaxTouchSeconds = 30;
     public const int MinGuessSeconds = 3;
     public const int MaxGuessSeconds = 30;

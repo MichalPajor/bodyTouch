@@ -5,6 +5,7 @@
              xmlns:controls="clr-namespace:BodyTouchGame.App.Controls"
              xmlns:vm="clr-namespace:BodyTouchGame.App.ViewModels"
              xmlns:res="clr-namespace:BodyTouchGame.App.Resources.Strings"
+             xmlns:config="clr-namespace:BodyTouchGame.Core.Config;assembly=BodyTouchGame.Core"
              x:Class="BodyTouchGame.App.Views.GameConfigPage"
              x:DataType="vm:GameConfigViewModel">
     <ContentPage.Resources>
@@ -94,7 +95,13 @@
                                     <Label Text="{x:Static res:AppResources.TouchTime}" Style="{StaticResource RowLabel}" />
                                     <Label Grid.Column="1" Text="{Binding TouchSecondsText}" Style="{StaticResource RowValue}" />
                                 </Grid>
-                                <controls:SquareSlider Minimum="5" Maximum="30" Value="{Binding TouchSeconds}" />
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                    <Button Text="−" Style="{StaticResource StepButton}" Command="{Binding ChangeTouchSecondsCommand}" CommandParameter="-1"
+                                            SemanticProperties.Description="{x:Static res:AppResources.Less}" />
+                                    <controls:SquareSlider Grid.Column="1" Minimum="{x:Static config:GameConfig.MinTouchSeconds}" Maximum="{x:Static config:GameConfig.MaxTouchSeconds}" Value="{Binding TouchSeconds}" VerticalOptions="Center" />
+                                    <Button Grid.Column="2" Text="+" Style="{StaticResource StepButton}" Command="{Binding ChangeTouchSecondsCommand}" CommandParameter="1"
+                                            SemanticProperties.Description="{x:Static res:AppResources.More}" />
+                                </Grid>
                             </VerticalStackLayout>
                             <BoxView Style="{StaticResource Divider}" />
 
@@ -136,7 +143,13 @@
                                         <Label Text="{x:Static res:AppResources.GuessTime}" Style="{StaticResource Caption}" VerticalOptions="Center" />
                                         <Label Grid.Column="1" Text="{Binding GuessSecondsText}" Style="{StaticResource RowValue}" />
                                     </Grid>
-                                    <controls:SquareSlider Minimum="3" Maximum="30" Value="{Binding GuessSeconds}" />
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                        <Button Text="−" Style="{StaticResource StepButton}" Command="{Binding ChangeGuessSecondsCommand}" CommandParameter="-1"
+                                                SemanticProperties.Description="{x:Static res:AppResources.Less}" />
+                                        <controls:SquareSlider Grid.Column="1" Minimum="{x:Static config:GameConfig.MinGuessSeconds}" Maximum="{x:Static config:GameConfig.MaxGuessSeconds}" Value="{Binding GuessSeconds}" VerticalOptions="Center" />
+                                        <Button Grid.Column="2" Text="+" Style="{StaticResource StepButton}" Command="{Binding ChangeGuessSecondsCommand}" CommandParameter="1"
+                                                SemanticProperties.Description="{x:Static res:AppResources.More}" />
+                                    </Grid>
                                 </VerticalStackLayout>
                                 <BoxView Style="{StaticResource Divider}" />
                                 <Grid ColumnDefinitions="*,Auto,72,Auto" Padding="14,10">

@@ -114,6 +114,15 @@ public sealed partial class GameConfigViewModel(
     [RelayCommand]
     private void SelectTouchMethod(TouchMethodItem item) => TouchMethod = item.Method;
 
+    /// <summary>The − / + buttons next to the time sliders change the time by 1 s (hard to hit exactly with the slider).</summary>
+    [RelayCommand]
+    private void ChangeTouchSeconds(string delta) =>
+        TouchSeconds = Math.Clamp(TouchSeconds + int.Parse(delta, CultureInfo.InvariantCulture), GameConfig.MinTouchSeconds, GameConfig.MaxTouchSeconds);
+
+    [RelayCommand]
+    private void ChangeGuessSeconds(string delta) =>
+        GuessSeconds = Math.Clamp(GuessSeconds + int.Parse(delta, CultureInfo.InvariantCulture), GameConfig.MinGuessSeconds, GameConfig.MaxGuessSeconds);
+
     [RelayCommand]
     private void ChangeRounds(string delta) =>
         RoundsPerPlayer = Math.Clamp(RoundsPerPlayer + int.Parse(delta, CultureInfo.InvariantCulture), GameConfig.MinRoundsPerPlayer, GameConfig.MaxRoundsPerPlayer);

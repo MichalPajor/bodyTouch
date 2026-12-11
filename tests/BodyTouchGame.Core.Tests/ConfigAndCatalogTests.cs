@@ -32,7 +32,7 @@ public class GameConfigTests
         (c.ZoneSet.Levels.Single(), c.TouchMethod, c.MovementAllowed, c.TouchSeconds);
 
     [Theory]
-    [InlineData(4, null, 5, 40, 3, "TouchSeconds")]
+    [InlineData(2, null, 5, 40, 3, "TouchSeconds")]
     [InlineData(31, null, 5, 40, 3, "TouchSeconds")]
     [InlineData(5, 2, 5, 40, 3, "GuessSeconds")]
     [InlineData(5, 31, 5, 40, 3, "GuessSeconds")]
@@ -46,6 +46,12 @@ public class GameConfigTests
         Assert.Contains(config.Validate(), p => p.Contains(field));
     }
 
+    [Theory]
+    [InlineData(3)]
+    [InlineData(30)]
+    public void TouchTimeFromThreeToThirtySecondsIsValid(int touch) =>
+        Assert.Empty((BuiltInPresets.Medium with { TouchSeconds = touch }).Validate());
+
     [Fact]
     public void NormalizedMovesOldValuesIntoTheAllowedRanges()
     {
@@ -54,7 +60,7 @@ public class GameConfigTests
         var normalized = old.Normalized();
 
         Assert.Empty(normalized.Validate());
-        Assert.Equal(5, normalized.TouchSeconds);
+        Assert.Equal(3, normalized.TouchSeconds);
         Assert.Equal(30, normalized.GuessSeconds);
         Assert.Equal(1, normalized.RoundsPerPlayer);
         Assert.True(normalized.ZeroPointsDistanceCm > normalized.FullPointsRadiusCm);
